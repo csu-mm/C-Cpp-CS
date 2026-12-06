@@ -27,7 +27,7 @@ int BinarySearch(int* arr, int low, int high, int searchItem)
         
 	return *(arr + mid) == searchItem ? mid :    // found
 			// not found here. so, divide and then search in each part
-			*(arr+mid) > searchItem ? BinarySearch(arr, low, mid-1, searchItem)   // Search left half
+			*(arr+mid) > searchItem ? BinarySearch(arr, low, mid-1, searchItem)  // Search left half
                                     : BinarySearch(arr, mid+1, high, searchItem); // Search right half
 }
 
@@ -52,7 +52,7 @@ int SearchInBST(struct tnode* pCurrentRoot, int value)
 	return pCurrentRoot->data == value ? comparisonCount // found, return comparison count.
 		// otherwise search in childs
 		: pCurrentRoot->data < value ? SearchInBST(pCurrentRoot->right, value) 
-		: SearchInBST(pCurrentRoot->left, value);
+									 : SearchInBST(pCurrentRoot->left, value);
 
 	return -1; // not found
 }
